@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+source_file="$project_root/integrations/skills/follow-debug/SKILL.md"
+install_skill() {
+  local destination="$1/follow-debug" candidate
+  if [[ -e "$destination/SKILL.md" || -L "$destination/SKILL.md" ]]; then
+    if cmp -s -- "$source_file" "$destination/SKILL.md"; then
+      printf 'Already installed: %s\n' "$destination"
+      return
+    fi
+    printf 'Refusing to replace a different skill: %s\n' "$destination/SKILL.md" >&2
+    return 1
+  fi
+  if [[ -e "$destination" || -L "$destination" ]]; then
+    printf 'Refusing to modify an existing skill directory: %s\n' "$destination" >&2
+    return 1
+  fi
+  mkdir -p -- "$(dirname -- "$destination")"
+  candidate="$(mktemp -d "$(dirname -- "$destination")/.follow-debug-XXXXXX")"
+  if ! install -m 0644 -- "$source_file" "$candidate/SKILL.md"; then
+    rm -f -- "$candidate/SKILL.md"
+    rmdir -- "$candidate"
+    return 1
+  fi
+  # Never merge into or overwrite an existing user's skill, even on a race.
+  if ! mv -Tn -- "$candidate" "$destination"; then
+    rm -f -- "$candidate/SKILL.md"; rmdir -- "$candidate"; return 1
+  fi
+  if [[ -d "$candidate" ]]; then
+    rm -f -- "$candidate/SKILL.md"; rmdir -- "$candidate"
+    printf 'Destination appeared during installation: %s\n' "$destination" >&2
+    return 1
+  fi
+  printf 'Installed: %s\n' "$destination"
+}
+case "${1:-all}" in
+  claude) [[ $# -eq 1 ]] || exit 2; install_skill "$HOME/.claude/skills" ;;
+  codex) [[ $# -eq 1 ]] || exit 2; install_skill "${CODEX_HOME:-$HOME/.codex}/skills" ;;
+  all) [[ $# -le 1 ]] || exit 2; install_skill "$HOME/.claude/skills"; install_skill "${CODEX_HOME:-$HOME/.codex}/skills" ;;
+  --target) [[ $# -eq 2 && -n "$2" ]] || exit 2; install_skill "$2" ;;
+  *) echo 'Usage: scripts/install-debug-skill [claude|codex|all|--target SKILLS_DIRECTORY]' >&2; exit 2 ;;
+esac

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "accepted": true,
+  "all_shells": false,
+  "policy": {
+    "version": 1,
+    "rules": [
+      {
+        "name": "run_id",
+        "kind": "identity",
+        "pattern": "\"run_id\": \"(?P\u003cvalue\u003e[A-Za-z0-9_-]+)\"",
+        "shells": [
+          "app",
+          "checks"
+        ]
+      },
+      {
+        "name": "local_port",
+        "kind": "volatile",
+        "pattern": "\"url\": \"http://127\\.0\\.0\\.1:(?P\u003cvalue\u003e[0-9]+)\"",
+        "shells": [
+          "app"
+        ]
+      },
+      {
+        "name": "process_id",
+        "kind": "volatile",
+        "pattern": "\"pid\": (?P\u003cvalue\u003e[0-9]+)",
+        "shells": [
+          "app"
+        ]
+      }
+    ]
+  },
+  "policy_sha256": "769fa4c18d48251b019ad563b5834cb9d108b75346c9383950820eb040d2b6d3",
+  "baseline": {
+    "session_id": "1b3378cb68009cb0f56d9e61",
+    "directory": "/root/.local/state/follow/sessions/1b3378cb68009cb0f56d9e61",
+    "streams": [
+      {
+        "shell": "app",
+        "shell_id": "8940330b27029513dade0455",
+        "raw_bytes": 256,
+        "raw_sha256": "d7a911f82cfb4e90d12ac4c50597a3003d2af7e3a06c4208d4e179a7359d0740",
+        "normalized_bytes": 244,
+        "normalized_sha256": "8b67c14de6e9b5057969fb78bd766954ccbfeb2ba4dd09e6b89ffdde6f3c969f"
+      },
+      {
+        "shell": "checks",
+        "shell_id": "6f0bcae0b1d44e76041931e8",
+        "raw_bytes": 438,
+        "raw_sha256": "174f1a0eae46ccec6c9ea6b5a8ee1bbe97307fcfae566ee7c5f8a7e2c6bc1a35",
+        "normalized_bytes": 419,
+        "normalized_sha256": "cc32bfc4c02fb87b3c294c7415f0a7dec50e4e61389b8037801439bd170b5a88"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "format": "follow-agent-artifact/v0",
+  "id": "example.webhook-state",
+  "title": "Webhook produces a database row and cache entry",
+  "purpose": "Prove agent-led execution, evidence collection and evaluation using existing Follow and isolated local state.",
+  "provenance": {
+    "kind": "authored",
+    "sources": [
+      "User-approved lightweight artifact-plus-skill acceptance example; no production demonstration is claimed.",
+      "Accepted app/checks log baseline from successful managed-shell session 1b3378cb68009cb0f56d9e61, attempt webhook-baseline-20261114-61b43796b1. Producer manifest SHA-256 a1ce3342d406fa40f8d083faeece6d01c054eab10baf8f8b219a9cdf5f4b0d8e. That earlier manifest has the same procedure and helper bytes but predates this log dependency/assertion; its snapshot is preserved."
+    ]
+  },
+  "files": [
+    "service.py",
+    "deliver.py",
+    "observe.py",
+    "cleanup.py",
+    "logs.json"
+  ],
+  "repositories": [],
+  "inputs": [
+    {
+      "id": "event_id",
+      "type": "string",
+      "default": "event-1",
+      "description": "Identifier for the single event in this isolated attempt."
+    },
+    {
+      "id": "message",
+      "type": "string",
+      "default": "hello-follow",
+      "description": "Payload that must survive into SQLite."
+    },
+    {
+      "id": "omit_cache",
+      "type": "boolean",
+      "default": false,
+      "description": "Controlled negative-test input. Suppresses the application cache write while retaining the same expectation, so the cache check must fail."
+    }
+  ],
+  "prerequisites": [
+    "Python 3 with sqlite3, current Follow with managed-shell commands, tmux, and the managed HTTP capture backend available.",
+    "A new private attempt directory outside the artifact workspace; no shared application services or production credentials are involved. Snapshot and hash the manifest and every declared file before application actions.",
+    "Use the intended active Follow session, or start a fresh detached session. For a new session dedicated to this loopback example, --no-network avoids an unused automatic egress source; the explicit webhook source below still records HTTP. Existing automatic egress may remain present but is not used for these assertions.",
+    "Create empty recorded managed shells named app and checks with their cwd set to the attempt snapshot. Do not reuse shells containing earlier output; use a fresh session if either name is already occupied. Keep Follow control/startup JSON in controller working state, outside those terminal streams.",
+    "The declared logs.json is an accepted successful baseline for event_id=event-1, message=hello-follow, omit_cache=false. Snapshot it unchanged. The log assertion is an additional check against that baseline; changed input values may legitimately differ, and omit_cache=true must still fail cache-entry."
+  ],
+  "procedure": [
+    {
+      "id": "start-service",
+      "intent": "Start fresh isolated application state under capture.",
+      "instructions": "In managed shell app, submit python3 -u service.py --state \"$ATTEMPT/work\" --run-id \"$ATTEMPT_ID\" as one foreground command through follow shell exec. Add --omit-cache only for the declared true input. Preserve its request ID; submission is not readiness. In checks, poll work/ready.json for at most five seconds using a command that prints nothing on success; verify its run_id equals ATTEMPT_ID. Use follow-debug to inspect the ready log in app. The service exits after 90 seconds. Do not reuse an old work directory.",
+      "timeout_seconds": 5
+    },
+    {
+      "id": "start-capture",
+      "intent": "Observe the actual webhook HTTP path.",
+      "instructions": "From the controller start a named source with follow network start --session SESSION --capture explicit --max-bytes 4194304 --body-bytes 65536 webhook. Save its returned JSON as \"$ATTEMPT/proxy.json\" because deliver.py consumes it. Use a fresh source; a preexisting webhook name is a conflict to resolve before application actions. This observes only explicitly routed traffic, including the ephemeral local service port; automatic egress on ports 80/443 is not a substitute. Do not print proxy startup JSON in app or checks.",
+      "timeout_seconds": 20
+    },
+    {
+      "id": "deliver",
+      "intent": "Deliver exactly one webhook with the bound input values.",
+      "instructions": "In managed checks, run python3 deliver.py --state \"$ATTEMPT/work\" --proxy-ready \"$ATTEMPT/proxy.json\" --event-id VALUE --message VALUE using literal argv with bound inputs. Wait for its recorded return and retain its printed JSON response in terminal evidence. Deliver exactly once; do not retry in the same attempt.",
+      "timeout_seconds": 5
+    },
+    {
+      "id": "observe-state",
+      "intent": "Read actual database and cache state before cleanup.",
+      "instructions": "In managed checks, run python3 observe.py --state \"$ATTEMPT/work\" --kind database, wait for its return, then run --kind cache and wait. Keep this order. Read the two bounded printed JSON observations from Follow terminal evidence and judge their contents against the expectations. The script supplies no verdict; additional observation JSON files are unnecessary.",
+      "timeout_seconds": 5
+    }
+  ],
+  "expectations": [
+    {
+      "id": "http-accepted",
+      "asserts": "The webhook was observed on the selected route and accepted.",
+      "expect": "Exactly one captured POST /events for the bound event_id/message, with response status 202 and body accepted equal to event_id; client observation agrees.",
+      "evidence": [
+        "Follow webhook source request-body/response events for this attempt",
+        "Captured client response JSON"
+      ],
+      "on_failure": "Missing routing or a failed observation is unknown; a captured rejection or different payload/response contradicts this expectation."
+    },
+    {
+      "id": "database-row",
+      "asserts": "The application persisted the event exactly once with its payload.",
+      "expect": "A successful bounded SQLite observation reports total_rows=1 and exactly one row with the bound event_id and message; truncated=false.",
+      "evidence": [
+        "Captured read-only SQL observation from observe.py --kind database"
+      ],
+      "on_failure": "Successful query with wrong or missing rows is fail. A query error is unknown."
+    },
+    {
+      "id": "cache-entry",
+      "asserts": "The accepted event is represented in the cache.",
+      "expect": "Successful cache observation reports present=true and value containing the bound event_id and status=accepted.",
+      "evidence": [
+        "Captured filesystem-cache observation from observe.py --kind cache"
+      ],
+      "on_failure": "A successful observation showing present=false or an incorrect value is fail, including in the deliberate omit_cache negative attempt."
+    },
+    {
+      "id": "log-equivalence",
+      "asserts": "The complete recorded application/check output matches the reviewed successful baseline under its fixed narrow policy.",
+      "expect": "After application cleanup and recording stop, follow logs compare --artifact \"$SNAPSHOT/logs.json\" --json SESSION reports same for the named managed app and checks streams. Only generated run_id, local listener port and process ID are normalized; input values, HTTP status, database rows, cache presence/value, output order and cleanup outcomes remain visible.",
+      "evidence": [
+        "The snapshotted accepted logs.json baseline and policy hashes",
+        "Verified finalized app/checks terminal streams and Follow comparison results"
+      ],
+      "on_failure": "A verified comparison showing different is fail for log equivalence; inspect its diff and the existing Follow logs to explain the mismatch without changing the policy. Missing/incomplete evidence or unusable comparison input is unknown. A match cannot replace HTTP/database/cache assertions. The deliberate omit_cache=true case is expected to differ in checks while app may still match."
+    }
+  ],
+  "cleanup": {
+    "scope": "Only the current attempt work directory and its own loopback service; retain recordings, snapshots and observations.",
+    "instructions": "After retaining the observations, in managed checks run python3 cleanup.py --state \"$ATTEMPT/work\" --run-id \"$ATTEMPT_ID\" and wait for its recorded return. Retain its printed cleanup JSON; it requests owned application shutdown, verifies the listener closes and removes only known state files. Then query the app startup request with follow shell result --wait 5s and verify it returned status 0 with the stopped/requested=true log. Stop and inspect the Follow session after these observations. Leave the Follow shells alive; do not terminate the session. If cleanup fails, report it separately and preserve remaining state for diagnosis instead of deleting unrelated resources. After stopping, evaluate log-equivalence with the snapshotted logs.json. Keep the comparison in the existing report; do not create a replacement baseline during replay.",
+    "timeout_seconds": 15
+  },
+  "limits": [
+    "This is a synchronous toy service using SQLite and a JSON-file cache, not Redis or a production application.",
+    "It checks one explicitly routed HTTP action, not environment-wide absence or general system correctness.",
+    "Command observations and agent reports are not complete execution traces or signed attestations.",
+    "No remote artifact sync, dependency installation, Docker stack or production service is used.",
+    "The app/checks terminal streams contain only the ordered application, client, state-observation and cleanup output; readiness polling is silent and infrastructure startup remains outside that log scope.",
+    "The accepted log baseline represents the default inputs and managed app/checks output format. Other inputs or capture modes may differ even when independent application assertions pass. Log normalization does not compare network bodies and is not secret redaction."
+  ]
+}

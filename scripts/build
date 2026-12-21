@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+go_binary="${GO:-}"
+if [[ -z "$go_binary" ]]; then
+  go_binary="$(command -v go || true)"
+fi
+if [[ -z "$go_binary" ]]; then
+  # Also support the toolchain cached during Follow's initial development.
+  shopt -s nullglob
+  cached_go=("$HOME"/.cache/follow-toolchains/go*/go/bin/go)
+  if ((${#cached_go[@]})); then
+    go_binary="$(printf '%s\n' "${cached_go[@]}" | sort -V | tail -n 1)"
+  fi
+fi
+if [[ -z "$go_binary" ]]; then
+  echo 'Go 1.25+ is required. Install Go or set GO=/path/to/go.' >&2
+  exit 1
+fi
+
+cd -- "$project_root"
+"$go_binary" build -o bin/follow ./cmd/follow
+
+install_dir="${FOLLOW_BIN_DIR:-$HOME/.local/bin}"
+mkdir -p -- "$install_dir"
+install_dir="$(cd -- "$install_dir" && pwd)"
+ln -sfnT -- "$project_root/bin/follow" "$install_dir/follow"
+printf 'Built bin/follow; installed %s/follow\n' "$install_dir"
+case ":$PATH:" in
+  *":$install_dir:"*) ;;
+  *) printf 'Add this directory to your PATH: %s\n' "$install_dir" ;;
+esac

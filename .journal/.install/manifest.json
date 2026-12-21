@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "toolVersion": "0.14.5",
+  "installedAt": "2026-10-22T12:37:03.437Z",
+  "updatedAt": "2026-11-23T06:21:15.129Z",
+  "harnesses": [
+    "claude-code",
+    "codex",
+    "grok-bot",
+    "pi"
+  ],
+  "files": [
+    {
+      "path": ".agents/adapters/contract.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "79c77d045993b628f2837093e9b0b6b180434c132fa27f3982dbe63ac45d05a7"
+    },
+    {
+      "path": ".agents/adapters/pi/journal-hook.js",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "cc86cb416195520c81fa75947e1375aef81448b3ba733bb48e54862ad22b48a8"
+    },
+    {
+      "path": ".agents/adapters/shared/journal-hook.js",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "d36e72d2f08d4a99e0eea154eebd3110d8365904700ec1d941c7fe9040d935e1"
+    },
+    {
+      "path": ".agents/package.json",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "a51bff776fdd53226e2e67d8f654d17dadfe3decc8bf8bf869cba3aff9813826"
+    },
+    {
+      "path": ".agents/rules/AUTOMATION.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "01e84e872138a903223e639bc112836fded455254fdc23cdf1bc227d28efc2ea"
+    },
+    {
+      "path": ".agents/rules/FEAT.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "5304e8cc10ccff0e1f43c40ac5dd9739052292cd266696e030227315f6dcc1cf"
+    },
+    {
+      "path": ".agents/rules/JOURNAL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "a02394d3e12f9419a748a40ffd44c39e91bdbe509ef5480c3431ebf6849984ae"
+    },
+    {
+      "path": ".agents/rules/LINKS.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "b85bd0651d2fe4c9f992b411f9ef2dde57eb8bc3f34d3988fee4783edeb51d01"
+    },
+    {
+      "path": ".agents/rules/METADATA.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "09e28e846ab7b4d5b3220fb894034ab1594e2a21d3a8a99871504eea866e1b24"
+    },
+    {
+      "path": ".agents/rules/SAFETY.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "28038f130460f52f06f260c93e85a6fbad07e50b16f8150440215c4e34e34b0e"
+    },
+    {
+      "path": ".agents/rules/STATE.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "7f6f6c9b3d76bce1d23bfc723b3601980e637613b4344272802f0fe88c979f57"
+    },
+    {
+      "path": ".agents/skills/journal-audit/agents/openai.yaml",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "6291e9459574ac50c7b88ad3f99c25f405401efd2db515b1cd15bb75f49cdad1"
+    },
+    {
+      "path": ".agents/skills/journal-audit/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "d3c4f94a352694ef2d5ca5cfb652a5c79ca0cdcde7e1ceb32c085c264d6701a6"
+    },
+    {
+      "path": ".agents/skills/journal-decision/agents/openai.yaml",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "107e4f2037ac71d4ec27a1b33872c3c4ed96747a3949d6552e7d1d831b140629"
+    },
+    {
+      "path": ".agents/skills/journal-decision/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "c3889e689238550e7911ac2f6040e269546766099ab83773876cad4e63727cc5"
+    },
+    {
+      "path": ".agents/skills/journal-document/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "5449716fceb8e728c162febc0a338faecf9f2bbaa29a50e140a0c9d97a1ce4a6"
+    },
+    {
+      "path": ".agents/skills/journal-entry/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "3e98dd58f2da7ecaf716b22a159ce0aa042e2011618e05b8d24d93bbf4260d38"
+    },
+    {
+      "path": ".agents/skills/journal-init-work/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "9620b02e49b877cb7fdc3fbbe89a89155d9a668f3d4a266250a0d0af16a75cd7"
+    },
+    {
+      "path": ".agents/skills/journal-plan/agents/openai.yaml",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "afbf53464042bdb6e256589501b178600b68e39021a2b8aa58ac1043c44681ca"
+    },
+    {
+      "path": ".agents/skills/journal-plan/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "ab9f01c2c07784c7db183d1019c45218390e98b344e2fec4d741bd5b30469016"
+    },
+    {
+      "path": ".agents/skills/journal-recall/agents/openai.yaml",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "dd14c24ed967ee5cc917ad3c82c7a8385745b92a6c12215fc943e4e609a7759b"
+    },
+    {
+      "path": ".agents/skills/journal-recall/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "11c2d0d53295e780a242b4f0373ab95c60f7360566c50df2cadbc4af1b965719"
+    },
+    {
+      "path": ".agents/skills/journal-reconcile/agents/openai.yaml",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "b52f3150e8467516be2b51b1e60de44913a8512cbd8a717abcf5bd7b8df8d62a"
+    },
+    {
+      "path": ".agents/skills/journal-reconcile/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "ddefbdd7ce10eb1f0df5a1aa47428ae485433551f3582c962f82d13afb9a2a5c"
+    },
+    {
+      "path": ".agents/skills/journal-reinforce/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "d107a9b1319a9bc1463227aa3fe44201784d31cec0f8367fa690aa99e6e6bece"
+    },
+    {
+      "path": ".agents/skills/journal-research-codebase/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "89474ffa8a44140def213eb1413867b45d16e0e27b9bf3f2524bae5068156446"
+    },
+    {
+      "path": ".agents/skills/journal-research-web/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "5211ecec46c0ff8123b217ad0484bb8f7ed6ef553b98063ea3f30a953ca13476"
+    },
+    {
+      "path": ".agents/skills/journal-resume/agents/openai.yaml",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "071c47cf194aac8e51f37a3afb26581ac6cdd7431292e89892cce774b5141ddd"
+    },
+    {
+      "path": ".agents/skills/journal-resume/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "67e3b6ee325f003c3a94a45a5c2d08a1d22fe1b31c427f24b0315257492c4d19"
+    },
+    {
+      "path": ".agents/skills/journal-switch/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "6d44d818876ac7b7c71345c036d3640bd9aaf575b2c714d98ca1e27ab0644f4a"
+    },
+    {
+      "path": ".agents/skills/journal-workflow/agents/openai.yaml",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "fb25a20b4f6aed87d1d4e9c60ee033748ed2e1f0d527d3cc6840c4c281adb9f5"
+    },
+    {
+      "path": ".agents/skills/journal-workflow/SKILL.md",
+      "mode": "copy",
+      "created": true,
+      "installedHash": "0c983ba1ffc58219ed09338b0bf0a7c66a62e6c01d7b77a3111183850deaf4c3"
+    },
+    {
+      "path": ".claude/settings.json",
+      "mode": "json_merge",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "d83d8458a0f1b381fa8bc423301b8aae73bba0d6a9859d357ae32d353a48db2e",
+      "injected": {
+        "SessionStart": [
+          {
+            "matcher": "startup|resume|clear|compact",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node",
+                "args": [
+                  "${CLAUDE_PROJECT_DIR}/.agents/adapters/shared/journal-hook.js",
+                  "--harness",
+                  "claude-code"
+                ],
+                "timeout": 45,
+                "statusMessage": "Loading journal workflow"
+              }
+            ]
+          }
+        ],
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node",
+                "args": [
+                  "${CLAUDE_PROJECT_DIR}/.agents/adapters/shared/journal-hook.js",
+                  "--harness",
+                  "claude-code"
+                ],
+                "timeout": 45
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node",
+                "args": [
+                  "${CLAUDE_PROJECT_DIR}/.agents/adapters/shared/journal-hook.js",
+                  "--harness",
+                  "claude-code"
+                ],
+                "timeout": 45,
+                "statusMessage": "Checking journal closure"
+              }
+            ]
+          }
+        ]
+      },
+      "injectedPermissions": {
+        "additionalDirectories": [
+          "/root/.djournal/projects/falomi-f88837cb"
+        ],
+        "allow": [
+          "Bash(journal status:*)",
+          "Bash(djournal status:*)",
+          "Bash(journal doctor:*)",
+          "Bash(djournal doctor:*)",
+          "Bash(journal config:*)",
+          "Bash(djournal config:*)",
+          "Bash(journal share:*)",
+          "Bash(djournal share:*)",
+          "Bash(journal sync:*)",
+          "Bash(djournal sync:*)",
+          "Bash(journal update:*)",
+          "Bash(djournal update:*)",
+          "Bash(journal recall:*)",
+          "Bash(djournal recall:*)"
+        ]
+      }
+    },
+    {
+      "path": ".claude/skills/journal-audit/agents/openai.yaml",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "6291e9459574ac50c7b88ad3f99c25f405401efd2db515b1cd15bb75f49cdad1"
+    },
+    {
+      "path": ".claude/skills/journal-audit/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "d3c4f94a352694ef2d5ca5cfb652a5c79ca0cdcde7e1ceb32c085c264d6701a6"
+    },
+    {
+      "path": ".claude/skills/journal-decision/agents/openai.yaml",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "107e4f2037ac71d4ec27a1b33872c3c4ed96747a3949d6552e7d1d831b140629"
+    },
+    {
+      "path": ".claude/skills/journal-decision/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "c3889e689238550e7911ac2f6040e269546766099ab83773876cad4e63727cc5"
+    },
+    {
+      "path": ".claude/skills/journal-document/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "5449716fceb8e728c162febc0a338faecf9f2bbaa29a50e140a0c9d97a1ce4a6"
+    },
+    {
+      "path": ".claude/skills/journal-entry/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "3e98dd58f2da7ecaf716b22a159ce0aa042e2011618e05b8d24d93bbf4260d38"
+    },
+    {
+      "path": ".claude/skills/journal-init-work/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "9620b02e49b877cb7fdc3fbbe89a89155d9a668f3d4a266250a0d0af16a75cd7"
+    },
+    {
+      "path": ".claude/skills/journal-plan/agents/openai.yaml",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "afbf53464042bdb6e256589501b178600b68e39021a2b8aa58ac1043c44681ca"
+    },
+    {
+      "path": ".claude/skills/journal-plan/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "ab9f01c2c07784c7db183d1019c45218390e98b344e2fec4d741bd5b30469016"
+    },
+    {
+      "path": ".claude/skills/journal-recall/agents/openai.yaml",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "dd14c24ed967ee5cc917ad3c82c7a8385745b92a6c12215fc943e4e609a7759b"
+    },
+    {
+      "path": ".claude/skills/journal-recall/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "11c2d0d53295e780a242b4f0373ab95c60f7360566c50df2cadbc4af1b965719"
+    },
+    {
+      "path": ".claude/skills/journal-reconcile/agents/openai.yaml",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "b52f3150e8467516be2b51b1e60de44913a8512cbd8a717abcf5bd7b8df8d62a"
+    },
+    {
+      "path": ".claude/skills/journal-reconcile/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "ddefbdd7ce10eb1f0df5a1aa47428ae485433551f3582c962f82d13afb9a2a5c"
+    },
+    {
+      "path": ".claude/skills/journal-reinforce/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "d107a9b1319a9bc1463227aa3fe44201784d31cec0f8367fa690aa99e6e6bece"
+    },
+    {
+      "path": ".claude/skills/journal-research-codebase/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "89474ffa8a44140def213eb1413867b45d16e0e27b9bf3f2524bae5068156446"
+    },
+    {
+      "path": ".claude/skills/journal-research-web/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "5211ecec46c0ff8123b217ad0484bb8f7ed6ef553b98063ea3f30a953ca13476"
+    },
+    {
+      "path": ".claude/skills/journal-resume/agents/openai.yaml",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "071c47cf194aac8e51f37a3afb26581ac6cdd7431292e89892cce774b5141ddd"
+    },
+    {
+      "path": ".claude/skills/journal-resume/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "67e3b6ee325f003c3a94a45a5c2d08a1d22fe1b31c427f24b0315257492c4d19"
+    },
+    {
+      "path": ".claude/skills/journal-switch/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "6d44d818876ac7b7c71345c036d3640bd9aaf575b2c714d98ca1e27ab0644f4a"
+    },
+    {
+      "path": ".claude/skills/journal-workflow/agents/openai.yaml",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "fb25a20b4f6aed87d1d4e9c60ee033748ed2e1f0d527d3cc6840c4c281adb9f5"
+    },
+    {
+      "path": ".claude/skills/journal-workflow/SKILL.md",
+      "mode": "copy",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "0c983ba1ffc58219ed09338b0bf0a7c66a62e6c01d7b77a3111183850deaf4c3"
+    },
+    {
+      "path": ".codex/hooks.json",
+      "mode": "json_merge",
+      "harness": "codex",
+      "created": true,
+      "installedHash": "faa34059eab7ca99de094d2675111a9a2677b0d788ad1b42443edad1b067ec25",
+      "injected": {
+        "SessionStart": [
+          {
+            "matcher": "startup|resume|clear|compact",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "sh -c 'd=\"$PWD\"; while [ \"$d\" != / ] && [ ! -f \"$d/.agents/adapters/shared/journal-hook.js\" ]; do d=\"$(dirname \"$d\")\"; done; [ -f \"$d/.agents/adapters/shared/journal-hook.js\" ] || exit 0; exec node \"$d/.agents/adapters/shared/journal-hook.js\" --harness codex'",
+                "timeout": 45,
+                "statusMessage": "Loading journal workflow"
+              }
+            ]
+          }
+        ],
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "sh -c 'd=\"$PWD\"; while [ \"$d\" != / ] && [ ! -f \"$d/.agents/adapters/shared/journal-hook.js\" ]; do d=\"$(dirname \"$d\")\"; done; [ -f \"$d/.agents/adapters/shared/journal-hook.js\" ] || exit 0; exec node \"$d/.agents/adapters/shared/journal-hook.js\" --harness codex'",
+                "timeout": 45
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "sh -c 'd=\"$PWD\"; while [ \"$d\" != / ] && [ ! -f \"$d/.agents/adapters/shared/journal-hook.js\" ]; do d=\"$(dirname \"$d\")\"; done; [ -f \"$d/.agents/adapters/shared/journal-hook.js\" ] || exit 0; exec node \"$d/.agents/adapters/shared/journal-hook.js\" --harness codex'",
+                "timeout": 45,
+                "statusMessage": "Checking journal closure"
+              }
+            ]
+          }
+        ]
+      },
+      "injectedPermissions": {}
+    },
+    {
+      "path": ".grokbot/README.md",
+      "mode": "copy",
+      "harness": "grok-bot",
+      "created": true,
+      "installedHash": "2e83ff7c283beeb49ad184ddc853a9a890761770884a9ba7d249eb18d48ce18d"
+    },
+    {
+      "path": ".pi/extensions/djournal.ts",
+      "mode": "copy",
+      "harness": "pi",
+      "created": true,
+      "installedHash": "40814bb62964241d62dad1aaea68fd9ef6f0ff7b3f83f5f0aec1dc192bd29050"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "markdown_block",
+      "created": true,
+      "installedHash": "6fd9864dbdc1dc3114ec70f4ce4d0549ff99e4f371acc377dac4ca5148fffe51"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "markdown_block",
+      "harness": "claude-code",
+      "created": true,
+      "installedHash": "2df8acb1dc544949eb66a0abfc09798303c318654888af387b79b81db46271ce"
+    },
+    {
+      "path": "integrations/grok-bot/checkup.md",
+      "mode": "copy",
+      "harness": "grok-bot",
+      "created": true,
+      "installedHash": "d4bcd10922363dbf1f75f27bdd30e7e4e2c93385834da6bc62e254334bbf9172"
+    },
+    {
+      "path": "integrations/grok-bot/getting-started.md",
+      "mode": "copy",
+      "harness": "grok-bot",
+      "created": true,
+      "installedHash": "7a137b5c7d15a784d81faa1ff64da673e968c7b934ce5a6ea94b17ed6543fe05"
+    },
+    {
+      "path": "integrations/grok-bot/peer-briefing.md",
+      "mode": "copy",
+      "harness": "grok-bot",
+      "created": true,
+      "installedHash": "951912b8dd371d231705f78526a98867ea29a8dbbc8cb0ba6a53d3ed7a7b225c"
+    },
+    {
+      "path": "integrations/grok-bot/README.md",
+      "mode": "copy",
+      "harness": "grok-bot",
+      "created": true,
+      "installedHash": "96538e853ea537d9ef58a0f839905ff28eac57fdac6b41fafcc8da287584522d"
+    },
+    {
+      "path": "integrations/grok-bot/skill-registration.md",
+      "mode": "copy",
+      "harness": "grok-bot",
+      "created": true,
+      "installedHash": "79f2b46e94573537849b1df7fb42ef6b8a0e200f598a4e867d6d860911c95a59"
+    }
+  ]
+}

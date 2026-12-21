@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Link the artifact skills (follow-artifact-create, -run, -start) from this
+# checkout into an agent's skills directory. They are multi-file skills, so
+# they are linked rather than copied. An existing link elsewhere is replaced
+# only with --relink; a real directory is never touched.
+set -euo pipefail
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+skills=(follow-artifact-create follow-artifact-run follow-artifact-start)
+relink=0
+install_into() {
+  local dir="$1" name source destination current
+  mkdir -p -- "$dir"
+  for name in "${skills[@]}"; do
+    source="$project_root/integrations/skills/$name"
+    destination="$dir/$name"
+    if [[ -L "$destination" ]]; then
+      current="$(readlink -- "$destination")"
+      if [[ "$current" == "$source" ]]; then
+        printf 'Already linked: %s\n' "$destination"
+        continue
+      fi
+      if [[ $relink -eq 0 ]]; then
+        printf 'Refusing to replace link %s -> %s (use --relink)\n' "$destination" "$current" >&2
+        return 1
+      fi
+      ln -sfn -- "$source" "$destination"
+      printf 'Relinked: %s (was %s)\n' "$destination" "$current"
+    elif [[ -e "$destination" ]]; then
+      printf 'Refusing to modify an existing skill directory: %s\n' "$destination" >&2
+      return 1
+    else
+      ln -s -- "$source" "$destination"
+      printf 'Linked: %s\n' "$destination"
+    fi
+  done
+}
+if [[ "${1:-}" == "--relink" ]]; then relink=1; shift; fi
+case "${1:-all}" in
+  claude) install_into "$HOME/.claude/skills" ;;
+  codex) install_into "${CODEX_HOME:-$HOME/.codex}/skills" ;;
+  all) install_into "$HOME/.claude/skills"; install_into "${CODEX_HOME:-$HOME/.codex}/skills" ;;
+  --target) [[ $# -eq 2 && -n "$2" ]] || exit 2; install_into "$2" ;;
+  *) echo 'Usage: scripts/install-artifact-skills [--relink] [claude|codex|all|--target SKILLS_DIRECTORY]' >&2; exit 2 ;;
+esac

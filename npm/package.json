@@ -1,0 +1,47 @@
+{
+  "name": "@ctx-engineering/follow",
+  "version": "0.1.0",
+  "description": "Follow: record shells in tmux with terminal, command and HTTP evidence, and run portable QA artifacts (scenarios and environments) against them. Linux only.",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ctx-engineering/follow.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/ctx-engineering/follow#readme",
+  "bugs": "https://github.com/ctx-engineering/follow/issues",
+  "keywords": [
+    "tmux",
+    "recording",
+    "qa",
+    "coding-agents",
+    "claude-code",
+    "codex"
+  ],
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "follow": "bin/follow.js"
+  },
+  "files": [
+    "bin",
+    "vendor",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepack": "node ../scripts/build-npm.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

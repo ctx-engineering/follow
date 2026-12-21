@@ -1,0 +1,11 @@
+.follow-spikes/
+__pycache__/
+*.pyc
+/bin/
+.follow/
+.follow-setup-*/
+npm/vendor/
+npm/skills/
+npm/LICENSE
+node_modules/
+*.tgz

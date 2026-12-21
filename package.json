@@ -1,0 +1,16 @@
+{
+  "name": "follow-repo",
+  "version": null,
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:release": "node --test scripts/release/policy.test.mjs",
+    "pack:npm": "node scripts/build-npm.mjs",
+    "smoke": "bash scripts/smoke-pack.sh",
+    "release": "semantic-release",
+    "check:pr-title": "node scripts/release/check-pr-title.mjs"
+  },
+  "devDependencies": {
+    "semantic-release": "25.0.3"
+  }
+}

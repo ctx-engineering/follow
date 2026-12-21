@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  title:
+    # PRs are squash-merged with the PR title as the commit, and semantic-release reads it.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run check:pr-title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: tmux and the validator's jsonschema
+        run: sudo apt-get update && sudo apt-get install -y tmux python3-jsonschema && tmux -V
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - run: go test -timeout 25m ./...
+      - run: npm ci
+      - run: npm run test:release
+      - name: Artifact validator tests
+        working-directory: integrations/skills/follow-artifact-run
+        run: python3 -m unittest tests.test_validate_artifact
+      - run: npm run smoke

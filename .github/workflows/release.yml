@@ -1,0 +1,58 @@
+name: release
+# semantic-release on every push to main (see release.config.mjs and scripts/release/policy.mjs):
+# the conventional squash-commit titles since the last v* tag decide the next version; the npm
+# plugin sets it in npm/package.json and publishes @ctx-engineering/follow (prepack builds the
+# Linux x64 and arm64 binaries with that version), then a v* tag and GitHub Release are created.
+#
+# Publishing only happens when the repository variable RELEASE_ENABLED is 'true'. Running the
+# workflow by hand (workflow_dispatch) does a dry run that reports the next version without
+# publishing. npm auth is trusted publishing (OIDC): the package's trusted publisher on npmjs.com
+# names repo ctx-engineering/follow, workflow release.yml and environment npm, with `npm publish` allowed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write # tags and GitHub Releases
+  id-token: write # npm trusted publishing (OIDC) and provenance
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || vars.RELEASE_ENABLED == 'true'
+    # The npm environment only deploys from main, and the npm trusted publisher requires it, so a
+    # release.yml edited on another branch cannot publish.
+    environment: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm >= 11.5.1 (trusted publishing)
+        run: npm install --global npm@^11.5.1 && npm --version
+      - name: tmux and the validator's jsonschema
+        run: sudo apt-get update && sudo apt-get install -y tmux python3-jsonschema
+      - run: npm ci
+      - run: go vet ./...
+      - run: go test -timeout 25m ./...
+      - run: npm run test:release
+      - run: npm run smoke
+      - name: Dry run (next version, no publish)
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run release -- --dry-run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to npm and create the GitHub Release
+        if: github.event_name == 'push' && vars.RELEASE_ENABLED == 'true'
+        run: npm run release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,76 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.agents/adapters/shared/journal-hook.js",
+              "--harness",
+              "claude-code"
+            ],
+            "timeout": 45,
+            "statusMessage": "Loading journal workflow"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.agents/adapters/shared/journal-hook.js",
+              "--harness",
+              "claude-code"
+            ],
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.agents/adapters/shared/journal-hook.js",
+              "--harness",
+              "claude-code"
+            ],
+            "timeout": 45,
+            "statusMessage": "Checking journal closure"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "additionalDirectories": [
+      "/root/.djournal/projects/falomi-f88837cb"
+    ],
+    "allow": [
+      "Bash(journal status:*)",
+      "Bash(djournal status:*)",
+      "Bash(journal doctor:*)",
+      "Bash(djournal doctor:*)",
+      "Bash(journal config:*)",
+      "Bash(djournal config:*)",
+      "Bash(journal share:*)",
+      "Bash(djournal share:*)",
+      "Bash(journal sync:*)",
+      "Bash(djournal sync:*)",
+      "Bash(journal update:*)",
+      "Bash(djournal update:*)",
+      "Bash(journal recall:*)",
+      "Bash(djournal recall:*)"
+    ]
+  }
+}

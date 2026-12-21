@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+network_venv="${FOLLOW_NETWORK_VENV:-${XDG_CACHE_HOME:-$HOME/.cache}/follow-network/venv}"
+python3 -m venv "$network_venv"
+"$network_venv/bin/python" -m pip install --disable-pip-version-check 'mitmproxy==12.3.0'
+printf 'Installed network backend: %s\n' "$network_venv/bin/mitmdump"

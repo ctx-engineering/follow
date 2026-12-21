@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run Follow Artifacts"
+  short_description: "Execute external scenarios with recorded evidence"
+  default_prompt: "Use $follow-artifact-run to execute an external artifact with Follow and report evidence for each expectation."

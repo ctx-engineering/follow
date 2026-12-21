@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Follow Artifacts"
+  short_description: "Draft portable scenarios from recorded evidence"
+  default_prompt: "Use $follow-artifact-create to draft an external scenario artifact from a stopped Follow session and identify assumptions for review."

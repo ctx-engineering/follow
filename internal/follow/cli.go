@@ -693,8 +693,16 @@ func startRecorder(s Session, dir string) error {
 	return nil
 }
 
+// releaseGate lets the gated shell start. tmux returns before the pane's Bash
+// has opened the FIFO for reading, and a non-blocking open for writing fails
+// with ENXIO until it has, so wait a bounded time for the reader.
 func releaseGate(gate string) error {
+	deadline := time.Now().Add(10 * time.Second)
 	fd, err := syscall.Open(gate, syscall.O_WRONLY|syscall.O_NONBLOCK, 0)
+	for errors.Is(err, syscall.ENXIO) && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+		fd, err = syscall.Open(gate, syscall.O_WRONLY|syscall.O_NONBLOCK, 0)
+	}
 	if err != nil {
 		return fmt.Errorf("release shell gate: %w", err)
 	}

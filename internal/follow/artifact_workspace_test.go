@@ -8,7 +8,9 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
+	"time"
 )
 
 func workspaceHome(t *testing.T) {
@@ -369,5 +371,25 @@ func TestVersionFlag(t *testing.T) {
 		if code := Run([]string{arg}, nil, &out, &stderr); code != 0 || strings.TrimSpace(out.String()) != Version {
 			t.Fatalf("%s: code %d out %q", arg, code, out.String())
 		}
+	}
+}
+
+// The gate reader can open the FIFO after Follow tries to release it.
+func TestReleaseGateWaitsForTheReader(t *testing.T) {
+	gate := filepath.Join(t.TempDir(), "gate")
+	if err := syscall.Mkfifo(gate, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got := make(chan string, 1)
+	go func() {
+		time.Sleep(200 * time.Millisecond)
+		data, _ := os.ReadFile(gate)
+		got <- string(data)
+	}()
+	if err := releaseGate(gate); err != nil {
+		t.Fatalf("release before the reader opened: %v", err)
+	}
+	if line := <-got; line != "ready\n" {
+		t.Fatalf("reader got %q", line)
 	}
 }
